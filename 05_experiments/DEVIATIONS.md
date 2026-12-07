@@ -192,3 +192,18 @@ no code, result or conclusion changes. The text above is left as written; this s
 - **In the paper.** The masking table gives n per rule with that sentence.
 - The export file and `make_export.py` are left unchanged (they are the record of what was sent); this correction is
   the reference.
+
+## Incident I1 (7 December 2026) · stage-1 pipeline rerun on one held-out participant during stage-2 preparation
+
+Added on 2026-12-08, before the stage-2 plan (`05_experiments/prereg_stage2_v1.md`) was frozen. Not a deviation from
+prereg v2.2; no stage-1 code, result or conclusion changes. The text above is left as written.
+
+Incident I1 (7 December 2026). During the preparation of stage 2, before the stage-2 plan was frozen, a stage-1 unit test that expects the confirmatory runner to refuse executed it instead, because the stage-1 lock had been open since commit d402033. The stage-1 float pipeline was thereby rerun for one held-out participant (an0): that participant's wrist PPG and accelerometer, the reference heart-rate array of all 16 participants, and the altitude and wrist-temperature arrays of all 16 participants were read. The output files were not opened, except that the first lines of the run log, which contain window counts and the names of the analysis steps but no results, were displayed once. The files are kept unreadable and their SHA256 values are recorded. No stage-2 stream (E3 or INT8) was computed on any held-out participant. All stage-1 results reported are those of the single confirmatory run made at commit d402033 (results recorded in commit c0bde9c).
+
+- The test was `04_code/tests/test_confirm_branches.py::test_refuses_confirmatory_while_locked`, run as part of
+  `pytest 04_code/tests` on 2026-12-07 between 23:34 and 23:43 (+07).
+- Since then, every pytest call in the `Makefile` deselects it, together with
+  `test_confirm_missing.py::test_lock_is_never_caught_as_unreadable`, which also assumes a closed lock;
+  `04_code/tests` is unchanged.
+- The file names, sizes and SHA256 values are recorded in the project repository
+  (`05_experiments/stage2/sealed_incident_2026-12-07/INCIDENT.md`).
